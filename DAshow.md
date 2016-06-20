@@ -45,6 +45,8 @@ Example output:
 
 The first line shows that subread 3 from the 'a' library overlaps with subread 117,458 from the 'b' library. The
 overlaps from the 'a' subread starts at base offset 7587 and goes to 8656, and from the 'b' subread starts at base
-4128 and goes to 5209. 
+4128 and goes to 5209.  The single '<' after the colon ':' means this is not an alignment to a reference, so the 
+number of diffs is an upper limit on real diffs. The number of differing bases appears follow by the number of 
+trace points that were used to describe the alignment.
  
 
