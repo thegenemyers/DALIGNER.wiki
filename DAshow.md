@@ -13,19 +13,21 @@ The format of the output is:
 
 where
 
-    a_read  : subread index from sequence a
-    b_read  : subread index from sequence b
-    flag    : 'c' (complemented) or 'n' (normal) alignment
-    a_start : base offset of the start of subread from sequence a
-    a_end   : base offset of the end of the subread from sequence a (inclusive)
-    b_start : base offset of the start of subread from sequence b
-    b_end   : base offset of the end of the subread from sequence b (inclusive)
+    a_read  : read index from sequence a
+    b_read  : read index from sequence b
+    flag    : 'c' (reverse-complemented) or 'n' (normal) alignment. If 'c' is shown, then
+              the start/end indices of the 'b' alignment will be reversed to make it clear 
+              that it is the opposite orientation of the 'a' alignment..
+    a_start : base offset of the start of read from sequence a
+    a_end   : base offset of the end of the read from sequence a (inclusive)
+    b_start : base offset of the start of read from sequence b
+    b_end   : base offset of the end of the read from sequence b (inclusive)
     prec    : '<' for non reference alignment and '=' for reference alignment
-    n       : number of differences between subreads within the alignment, counted in units of bases
-    t       : number of trace points inserted for these subreads
+    n       : number of differences between reads within the alignment, counted in units of bases
+    t       : number of trace points inserted for these reads
 
     The brackets are shown as either square [] or angle <>  brackets. If the alignment runs to very start or end of 
-    the subread, the bracket is an angle bracket, otherwise the bracket is a square bracket.  For example, if the
+    the read, the bracket is an angle bracket, otherwise the bracket is a square bracket.  For example, if the
     a_start value is 0, then the bracket would be a '<' angle bracket. This is to alert the user that the alignment could
     possibly have extended earlier in time if there had been sequencing data there, but it isn't there.
 
@@ -43,10 +45,14 @@ Example output:
            3   122,162 n   [ 7,596.. 8,664] x [ 5,812.. 6,882] :   <    124 diffs  ( 2 trace pts)
            3   126,304 n   [ 7,596.. 8,656] x [15,239..16,309] :   <    138 diffs  ( 2 trace pts)
 
-The first line shows that subread 3 from the 'a' library overlaps with subread 117,458 from the 'b' library. The
-overlaps from the 'a' subread starts at base offset 7587 and goes to 8656, and from the 'b' subread starts at base
+The first line shows that read 3 from the 'a' library overlaps with read 117,458 from the 'b' library. The
+overlaps from the 'a' read starts at base offset 7587 and goes to 8656, and from the 'b' read starts at base
 4128 and goes to 5209.  The single '<' after the colon ':' means this is not an alignment to a reference, so the 
 number of diffs is an upper limit on real diffs. The number of differing bases appears follow by the number of 
 trace points that were used to describe the alignment.
- 
+
+The second line shows a reverse-complemented alignment, by showing 'c' in the 3rd column and also reversing the indices of the 'b' alignment (i.e. 12590 comes first followed by 11536).
+
+The fifth line shows an alignment where the alignment started at the start of the read, so instead of a square
+bracket '[', an angle bracket '<' is used. 
 
