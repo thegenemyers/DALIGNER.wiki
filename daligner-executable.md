@@ -88,3 +88,6 @@ The output is a collection of *.las (local alignment) files:
     -rw-r--r-- 1 mlakata Domain Users 5482888 Jun 20 11:17 raw_reads.1.raw_reads.1.N1.las
     -rw-r--r-- 1 mlakata Domain Users 5495064 Jun 20 11:17 raw_reads.1.raw_reads.1.N2.las
     -rw-r--r-- 1 mlakata Domain Users 5596832 Jun 20 11:17 raw_reads.1.raw_reads.1.N3.las
+
+The reason for the plurality of files is that each file is the result of 1 thread (4 threads is baked into daligner), and
+each thread is run twice, once in the normal-normal direction (`N`) and once in the normal-reverse complement direction (`C`).
